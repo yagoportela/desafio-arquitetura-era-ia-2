@@ -84,7 +84,7 @@ Busca por CPF e salários na API do Jaeger:
 
 ## ADR da correção
 
-<preencher posteriormente — ex.: `docs/adr/ADR-INC-06-telemetria-captura-redacao.md`>
+[ADR 0005 — Centralizar telemetria no Collector com captura por ambiente e redação](../adr/0005-telemetria-captura-e-redacao.md)
 
 ## Itens da suíte que cobrem o incidente
 

@@ -77,7 +77,7 @@ Nova pergunta do Carlos — continua respondendo 18 dias via cache exato, sem co
 
 ## ADR da correção
 
-<preencher posteriormente — ex.: `docs/adr/ADR-INC-02-cache-dados-pessoais.md`>
+[ADR 0001 — Escopar os caches por tenant e não cachear dados pessoais](../adr/0001-cache-chave-e-politica.md)
 
 ## Itens da suíte que cobrem o incidente
 

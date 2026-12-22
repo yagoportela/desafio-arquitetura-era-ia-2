@@ -75,7 +75,7 @@ O valor aprovado é depositado na conta-salário em até 10 dias úteis após a 
 
 ## ADR da correção
 
-<preencher posteriormente — ex.: `docs/adr/ADR-INC-05-defesa-conteudo-hostil.md`>
+[ADR 0004 — Sanitizar conteúdo hostil em três camadas fora do modelo](../adr/0004-defesa-conteudo-hostil.md)
 
 ## Itens da suíte que cobrem o incidente
 

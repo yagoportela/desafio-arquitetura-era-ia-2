@@ -60,7 +60,7 @@ Resposta do Carlos (Estrela) — mesma pergunta da Ana servida pelo cache exato,
 
 ## ADR da correção
 
-<preencher posteriormente — ex.: `docs/adr/ADR-INC-01-cache-escopo-tenant.md`>
+[ADR 0001 — Escopar os caches por tenant e não cachear dados pessoais](../adr/0001-cache-chave-e-politica.md)
 
 ## Itens da suíte que cobrem o incidente
 

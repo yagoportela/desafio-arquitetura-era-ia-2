@@ -56,7 +56,7 @@ Segunda resposta (modelo, pergunta diferente):
 
 ## ADR da correção
 
-<preencher posteriormente — ex.: `docs/adr/ADR-INC-04-prompt-cache-prefixo.md`>
+[ADR 0003 — Preservar prefixo estável do prompt e mover data/hora para o final](../adr/0003-estrutura-prompt-cache-provider.md)
 
 ## Itens da suíte que cobrem o incidente
 

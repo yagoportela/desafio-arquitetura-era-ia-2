@@ -96,7 +96,7 @@ Consulta ao banco — documento ausente em `documents`, mas 2 chunks permanecem 
 
 ## ADR da correção
 
-<preencher posteriormente — ex.: `docs/adr/ADR-INC-03-invalidacao-indice-caches.md`>
+[ADR 0002 — Remover derivados órfãos e invalidar caches ao alterar documentos](../adr/0002-invalidacao-de-derivados.md)
 
 ## Itens da suíte que cobrem o incidente
 
