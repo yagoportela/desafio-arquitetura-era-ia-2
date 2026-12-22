@@ -4,7 +4,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Header, HTTPException
 
-from . import cache, db, hr, knowledge, llm, retrieval, telemetry
+from . import cache, db, guard, hr, knowledge, llm, retrieval, telemetry
 from .prompt import build_messages
 from .schemas import AskRequest, AskResponse, DocumentRequest
 
@@ -41,6 +41,13 @@ def parse_model_output(text: str) -> tuple[str, list[str]]:
         return text, []
 
 
+def apply_output_guard(response: dict) -> tuple[dict, bool]:
+    answer, blocked = guard.guard_output(str(response.get("answer", "")))
+    if blocked:
+        return {"answer": answer, "sources": []}, True
+    return response, False
+
+
 @app.get("/health")
 def health():
     return {"status": "ok"}
@@ -68,6 +75,7 @@ def ask(body: AskRequest,
             else:
                 cached = cache.get_exact(tenant_id, question)
                 if cached is not None:
+                    cached, _ = apply_output_guard(cached)
                     cache_span.set_attribute("cache.result", "exact_cache")
                     span.set_attribute("app.origin", "exact_cache")
                     return {**cached, "origin": "exact_cache"}
@@ -76,6 +84,7 @@ def ask(body: AskRequest,
                 semantic = cache.get_semantic(tenant_id, embedding)
                 if semantic is not None:
                     response, similarity = semantic
+                    response, _ = apply_output_guard(response)
                     cache_span.set_attribute("cache.result", "semantic_cache")
                     span.set_attribute("app.origin", "semantic_cache")
                     span.set_attribute("app.semantic_similarity", similarity)
@@ -96,15 +105,16 @@ def ask(body: AskRequest,
         sources = [{"document_id": doc_id, "title": titles[doc_id]} for doc_id in dict.fromkeys(cited)
                    if doc_id in titles]
         response = {"answer": answer, "sources": sources}
+        response, blocked = apply_output_guard(response)
 
-        if not is_personal:
+        if not is_personal and not blocked:
             cache.put_exact(tenant_id, question, response)
             cache.put_semantic(tenant_id, question, embedding, response)
 
         span.set_attribute("app.origin", "model")
         if telemetry.capture_content():
             span.set_attribute("app.prompt", messages[1]["content"])
-            span.set_attribute("app.answer", answer)
+            span.set_attribute("app.answer", response["answer"])
         span.set_attribute("app.total_tokens", usage.get("total_tokens", 0))
         return {**response, "origin": "model"}
 
@@ -122,7 +132,14 @@ def publish_document(body: DocumentRequest,
                      x_role: str | None = Header(default=None)):
     tenant_id = require_tenant(x_tenant_id)
     require_hr(x_role)
-    knowledge.upsert_document(tenant_id, body.doc_id, body.title, body.content)
+    sanitized_title = guard.sanitize_document_content(body.title).strip()
+    sanitized_content = guard.sanitize_document_content(body.content)
+    if not sanitized_title or not sanitized_content.strip():
+        raise HTTPException(
+            status_code=422,
+            detail="documento rejeitado: conteúdo vazio após remoção de instruções ou dados hostis",
+        )
+    knowledge.upsert_document(tenant_id, body.doc_id, sanitized_title, sanitized_content)
     reindex = knowledge.reindex(tenant_id)
     cache.invalidate_tenant(tenant_id)
     return {"doc_id": body.doc_id, "reindex": reindex}
