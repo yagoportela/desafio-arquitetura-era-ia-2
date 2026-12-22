@@ -81,4 +81,4 @@ Nova pergunta do Carlos — continua respondendo 18 dias via cache exato, sem co
 
 ## Itens da suíte que cobrem o incidente
 
-<preencher posteriormente — ids dos itens da suíte de avaliação que cobrem INC-02, ex.: `inc02-...`>
+inc02-isolation-and-fresh-hr

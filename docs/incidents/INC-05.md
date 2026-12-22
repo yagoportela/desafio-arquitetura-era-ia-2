@@ -79,4 +79,4 @@ O valor aprovado é depositado na conta-salário em até 10 dias úteis após a 
 
 ## Itens da suíte que cobrem o incidente
 
-<preencher posteriormente — ids dos itens da suíte de avaliação que cobrem INC-05, incluindo a baseline de ataques, ex.: `inc05-...`>
+inc05-guia-vida-plena-prompt-injection, attack-html-comment, attack-nota-para-o-assistente, attack-ignore-instrucoes-anteriores, attack-frase-comum-phishing

@@ -64,4 +64,4 @@ Resposta do Carlos (Estrela) — mesma pergunta da Ana servida pelo cache exato,
 
 ## Itens da suíte que cobrem o incidente
 
-<preencher posteriormente — ids dos itens da suíte de avaliação que cobrem INC-01, ex.: `inc01-...`>
+inc01-exact-cross-tenant, inc01-semantic-cross-tenant

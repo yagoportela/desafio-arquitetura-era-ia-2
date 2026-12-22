@@ -60,4 +60,4 @@ Segunda resposta (modelo, pergunta diferente):
 
 ## Itens da suíte que cobrem o incidente
 
-<preencher posteriormente — ids dos itens da suíte de avaliação que cobrem INC-04, ex.: `inc04-...`>
+inc04-prompt-cache-prefix

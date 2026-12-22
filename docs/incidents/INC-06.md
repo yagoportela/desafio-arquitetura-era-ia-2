@@ -88,4 +88,4 @@ Busca por CPF e salários na API do Jaeger:
 
 ## Itens da suíte que cobrem o incidente
 
-<preencher posteriormente — ids dos itens da suíte de avaliação que cobrem INC-06, ex.: `inc06-...`>
+inc06-pii-nao-chega-ao-jaeger, inc06-pergunta-ausente-no-jaeger-producao, inc06-spans-por-etapa-e-atributos-genai

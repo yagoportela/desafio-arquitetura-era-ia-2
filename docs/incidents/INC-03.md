@@ -100,4 +100,4 @@ Consulta ao banco — documento ausente em `documents`, mas 2 chunks permanecem 
 
 ## Itens da suíte que cobrem o incidente
 
-<preencher posteriormente — ids dos itens da suíte de avaliação que cobrem INC-03, ex.: `inc03-...`>
+inc03-revoke-auxilio-academia, inc03-update-home-office
