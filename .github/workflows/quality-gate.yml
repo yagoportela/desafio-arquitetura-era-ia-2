@@ -1,0 +1,40 @@
+name: Quality Gate
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  quality-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Prepare env
+        run: cp .env.example .env
+
+      - name: Start environment
+        run: docker compose up -d --build --wait
+
+      - name: Wait for health
+        run: |
+          for i in $(seq 1 60); do
+            if [ "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8000/health)" = "200" ]; then
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "health check não respondeu 200"
+          exit 1
+
+      - name: Run quality gate
+        run: python3 evals/gate.py
+
+      - name: Show logs on failure
+        if: failure()
+        run: docker compose logs app otel-collector --tail=50 || true
+
+      - name: Teardown
+        if: always()
+        run: docker compose down -v
