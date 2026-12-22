@@ -19,3 +19,8 @@ def setup() -> None:
 
 
 tracer = trace.get_tracer("assistant")
+
+
+def capture_content() -> bool:
+    """Conteúdo só é capturado em development; em production só metadados."""
+    return config.APP_ENV == "development"

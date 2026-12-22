@@ -1,0 +1,49 @@
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+      http:
+        endpoint: 0.0.0.0:4318
+
+processors:
+  transform/redact:
+    error_mode: ignore
+    trace_statements:
+      - context: span
+        statements:
+          - 'replace_all_patterns(attributes, "value", "\\b\\d{3}\\.\\d{3}\\.\\d{3}-\\d{2}\\b", "[REDACTED_CPF]")'
+          - 'replace_all_patterns(attributes, "value", "(?i)(Salário\\s*:\\s*)[^\\n\\\\]+", "$${1}[REDACTED_SALARY]")'
+          - 'replace_all_patterns(attributes, "value", "(?i)(\"?salary\"?\\s*:\\s*)(?:\"[^\"]*\"|R?\\$?\\s*\\d{1,3}(?:\\.\\d{3})*,\\d{2}|-?\\d+(?:\\.\\d+)?|[^,\\n}]+)", "$${1}[REDACTED_SALARY]")'
+          - 'replace_all_patterns(attributes, "value", "\\b\\d{1,3}(?:\\.\\d{3})+,\\d{2}\\b", "[REDACTED_MONEY]")'
+      - context: spanevent
+        statements:
+          - 'replace_all_patterns(attributes, "value", "\\b\\d{3}\\.\\d{3}\\.\\d{3}-\\d{2}\\b", "[REDACTED_CPF]")'
+          - 'replace_all_patterns(attributes, "value", "(?i)(Salário\\s*:\\s*)[^\\n\\\\]+", "$${1}[REDACTED_SALARY]")'
+          - 'replace_all_patterns(attributes, "value", "(?i)(\"?salary\"?\\s*:\\s*)(?:\"[^\"]*\"|R?\\$?\\s*\\d{1,3}(?:\\.\\d{3})*,\\d{2}|-?\\d+(?:\\.\\d+)?|[^,\\n}]+)", "$${1}[REDACTED_SALARY]")'
+          - 'replace_all_patterns(attributes, "value", "\\b\\d{1,3}(?:\\.\\d{3})+,\\d{2}\\b", "[REDACTED_MONEY]")'
+      - context: resource
+        statements:
+          - 'replace_all_patterns(attributes, "value", "\\b\\d{3}\\.\\d{3}\\.\\d{3}-\\d{2}\\b", "[REDACTED_CPF]")'
+          - 'replace_all_patterns(attributes, "value", "(?i)(Salário\\s*:\\s*)[^\\n\\\\]+", "$${1}[REDACTED_SALARY]")'
+          - 'replace_all_patterns(attributes, "value", "(?i)(\"?salary\"?\\s*:\\s*)(?:\"[^\"]*\"|R?\\$?\\s*\\d{1,3}(?:\\.\\d{3})*,\\d{2}|-?\\d+(?:\\.\\d+)?|[^,\\n}]+)", "$${1}[REDACTED_SALARY]")'
+          - 'replace_all_patterns(attributes, "value", "\\b\\d{1,3}(?:\\.\\d{3})+,\\d{2}\\b", "[REDACTED_MONEY]")'
+      - context: scope
+        statements:
+          - 'replace_all_patterns(attributes, "value", "\\b\\d{3}\\.\\d{3}\\.\\d{3}-\\d{2}\\b", "[REDACTED_CPF]")'
+          - 'replace_all_patterns(attributes, "value", "(?i)(Salário\\s*:\\s*)[^\\n\\\\]+", "$${1}[REDACTED_SALARY]")'
+          - 'replace_all_patterns(attributes, "value", "(?i)(\"?salary\"?\\s*:\\s*)(?:\"[^\"]*\"|R?\\$?\\s*\\d{1,3}(?:\\.\\d{3})*,\\d{2}|-?\\d+(?:\\.\\d+)?|[^,\\n}]+)", "$${1}[REDACTED_SALARY]")'
+          - 'replace_all_patterns(attributes, "value", "\\b\\d{1,3}(?:\\.\\d{3})+,\\d{2}\\b", "[REDACTED_MONEY]")'
+
+exporters:
+  otlp/jaeger:
+    endpoint: jaeger:4317
+    tls:
+      insecure: true
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [transform/redact]
+      exporters: [otlp/jaeger]
